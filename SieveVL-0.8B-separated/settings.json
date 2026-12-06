@@ -1,0 +1,47 @@
+{
+  "model_name": "SieveVL-0.8B",
+  "base_model": "Qwen/Qwen3.5-0.8B",
+  "base_checkpoint_parameters": 873438784,
+  "separated_scorer_parameters": 864072770,
+  "deployed_merged_scorer_parameters": 853250114,
+  "trainable_parameters": 52026882,
+  "trainable_tensors": 432,
+  "trainable_dtype_breakdown": {
+    "float32_tensors": 378,
+    "float32_parameters": 11086850,
+    "bfloat16_tensors": 54,
+    "bfloat16_parameters": 40940032
+  },
+  "trainable_breakdown": {
+    "vit_top4_blocks_8_to_11": 28351488,
+    "visual_merger": 12588544,
+    "lm_lora_r16": 10822656,
+    "dual_heads": 264194
+  },
+  "wiseft_recipe": {
+    "method": "cross_stage_wiseft_float64_preserve_native_dtypes",
+    "weights": {
+      "Syn3.1k": 0.5,
+      "PureQA": 0.3,
+      "Frozen-ViT": 0.2
+    },
+    "pretrained_vit_tensors_preserved_for_frozen_branch": 48,
+    "aligned_tensors": 432
+  },
+  "checkpoint_sha256": "162e84757c4163ecbac92198c002216e5d232445b1effdaa7f2e206f906a0813",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "train_visual_merger": true,
+  "unfreeze_vit_blocks": 4,
+  "pointer_dim": 128,
+  "null_anchor_logit": 0.0,
+  "bce_weight": 0.3,
+  "citation_weight": 0.35,
+  "empty_list_weight": 0.6,
+  "listwise_temp": 1.0,
+  "doc_scoring_max_side": 1536,
+  "natural_max_side": 512,
+  "weight_format": "separated_adapter",
+  "checkpoint_file": "final.safetensors"
+}
