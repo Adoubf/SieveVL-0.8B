@@ -28,4 +28,6 @@ Haoyue Peng、Yuan Liu、Fanliang Hu、Lei Huang、Wenli Cai，*SieveVL: A Sub-B
 }
 ```
 
-项目采用 Apache-2.0 许可证，下载包附带 Qwen 基础模型的许可证。[许可证文本](SieveVL-0.8B-merged/LICENSE-Qwen)
+SieveVL 的原创推理代码和评测代码采用 MIT 许可证。[MIT 许可证](LICENSE)
+
+随包分发的 Qwen3.5-0.8B 组件及基于 Qwen 的模型权重采用 Apache-2.0。[Apache-2.0 许可证](SieveVL-0.8B-merged/LICENSE-Qwen)

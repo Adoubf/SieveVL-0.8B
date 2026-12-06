@@ -187,4 +187,6 @@ All results below are achieved by the **exact same single `SieveVL-0.8B` checkpo
 
 ## License
 
-Built upon `Qwen/Qwen3.5-0.8B` (Apache-2.0, included as `LICENSE-Qwen`). Model weights, inference package, and evaluation scripts are released under the **Apache-2.0** license.
+SieveVL's original inference and evaluation code in this repository is licensed under MIT. [MIT License](../LICENSE)
+
+The model weights are based on Qwen3.5-0.8B and are distributed under Apache-2.0. [Apache-2.0 License](LICENSE-Qwen)

@@ -28,4 +28,6 @@ Haoyue Peng, Yuan Liu, Fanliang Hu, Lei Huang, and Wenli Cai. *SieveVL: A Sub-Bi
 }
 ```
 
-The project is licensed under Apache-2.0. Each package includes the license for the Qwen base model. [License text](SieveVL-0.8B-merged/LICENSE-Qwen)
+SieveVL's original inference and evaluation code is licensed under MIT. [MIT License](LICENSE)
+
+The bundled Qwen3.5-0.8B components and Qwen-derived model weights are distributed under Apache-2.0. [Apache-2.0 License](SieveVL-0.8B-merged/LICENSE-Qwen)
