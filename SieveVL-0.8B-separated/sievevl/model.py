@@ -1,6 +1,6 @@
 """SieveVL-0.8B architecture and exact dual-granularity input serialization.
 
-Matches the Information Fusion paper implementation character-for-character across:
+The scorer follows the SieveVL preprint (arXiv:2611.40413).
   - document_page   : multi-page document routing (MP-DocVQA, 1280/1536 px)
   - image           : single-image fine-grained reranking (Visual-RAG)
   - image_pair      : two-image query + candidate verification (MRAG-Bench)

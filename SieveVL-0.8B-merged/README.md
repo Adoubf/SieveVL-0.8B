@@ -113,7 +113,7 @@ Use this package to deploy the 853.3M-parameter scorer. The language-model LoRA 
 
 **中文说明**　融合版可直接推理。解压后进入 `SieveVL-0.8B-merged`，用下方示例为文档页打分。更多推理模式和评测复现步骤见双语指南。[使用指南](USAGE.md)
 
-[Release downloads](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0.0)
+[Release downloads](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0)
 
 ## Quick start
 
@@ -135,8 +135,9 @@ The JSON output includes each page's `logits`, the zero-based `ranked_pages`, an
 
 Run `sha256sum -c SHA256SUMS.txt` from this folder to verify the extracted files. [File checksums](SHA256SUMS.txt)
 
-> **Paper**: *SieveVL-0.8B: Sub-Billion Dual-Granularity Multimodal Evidence Fusion, Zero-Threshold Calibration, and Cross-Stage Weight Merging for Retrieval-Augmented Generation* (*Information Fusion*, 2026)  
-> **Authors**: Haoyue Peng\*, Fanliang Hu\*, Yuan Liu, Wenli Cai (\*Equal contribution; Corresponding author: `wenli.cai@cqu.edu.cn`, School of Medicine, Chongqing University)
+> **Paper** — *SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation* (2026). [arXiv:2611.40413](https://arxiv.org/abs/2611.40413)
+>
+> **Authors** — Haoyue Peng, Yuan Liu, Fanliang Hu, Lei Huang, and Wenli Cai.
 
 ## Architecture Summary
 
@@ -174,9 +175,9 @@ All results below are achieved by the **exact same single `SieveVL-0.8B` checkpo
 
 ```bibtex
 @article{peng2026sievevl,
-  title={SieveVL-0.8B: Sub-Billion Dual-Granularity Multimodal Evidence Fusion, Zero-Threshold Calibration, and Cross-Stage Weight Merging for Retrieval-Augmented Generation},
-  author={Peng, Haoyue and Hu, Fanliang and Liu, Yuan and Cai, Wenli},
-  journal={Information Fusion},
+  title={SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation},
+  author={Peng, Haoyue and Liu, Yuan and Hu, Fanliang and Huang, Lei and Cai, Wenli},
+  journal={arXiv preprint arXiv:2611.40413},
   year={2026}
 }
 ```

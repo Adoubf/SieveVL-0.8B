@@ -1,4 +1,4 @@
-"""SieveVL-0.8B: Sub-billion dual-granularity multimodal evidence fusion and localization."""
+"""SieveVL-0.8B evidence reranking and localization for multimodal RAG."""
 
 from .loader import load
 from .model import MARKER, QUESTION_PROMPT, TARGETS, SieveVLScorer, clean, open_resized, serialize_candidate
