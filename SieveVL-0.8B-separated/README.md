@@ -107,14 +107,37 @@ model-index:
             value: 0.9645
 ---
 
-# SieveVL-0.8B (Separated Base + Adapter Weights)
+# SieveVL-0.8B (Separated Weights)
 
-Complete **separated-weight** release of our single unified **SieveVL-0.8B** checkpoint containing the untouched `Qwen/Qwen3.5-0.8B` base model (`base/`) plus the locked `432`-tensor unified checkpoint (`final.safetensors`, `52.03M` trained parameters stored in native dtypes: `378` FP32 LoRA/head tensors + `54` BF16 visual tensors; `864.1M` active instantiated scorer parameters) and local export via `sievevl/merge_to_full.py`.
+Use this package to inspect the original trained tensors or export a merged backbone locally. It includes the Qwen3.5-0.8B base model and the final checkpoint with the LoRA updates, trained visual weights, and scoring heads in their original dtypes. Inference loads the checkpoint with PEFT.
+
+**中文说明**　分离版包含 Qwen 基础模型和原始训练权重。解压后即可按下方示例推理，也可以在本地导出融合权重。更多操作见双语指南。[使用指南](USAGE.md)
+
+[Release downloads](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0.0)
+
+## Quick start
+
+Copy two document page images named `page0.jpg` and `page1.jpg` into the extracted `SieveVL-0.8B-separated` folder, or use your own image paths. Run the command from that folder with a CUDA-enabled PyTorch build. The dependencies include PEFT.
+
+```bash
+uv run --no-project --python 3.12 --with-requirements requirements.txt python -m sievevl.score --mode page --device cuda --question "What is the invoice total?" --images page0.jpg page1.jpg
+```
+
+The JSON output includes each page's `logits`, the zero-based `ranked_pages`, and `top2_reader_pages`. The bilingual guide covers the tested CUDA environment, image reranking, image-pair filtering, region grounding, and benchmark reproduction. [Usage guide](USAGE.md)
+
+## Package contents
+
+| Path | Contents |
+| --- | --- |
+| `base/` | Original Qwen3.5-0.8B model, tokenizer, and processor configuration. |
+| `final.safetensors` | The 432 trained tensors, including the LoRA updates, visual weights, and scoring heads. |
+| `sievevl/merge_to_full.py` | Local export of a merged backbone and scoring heads. |
+| `eval/` | Benchmark scripts and evaluation manifests. |
+
+Run `sha256sum -c SHA256SUMS.txt` from this folder to verify the extracted files. [File checksums](SHA256SUMS.txt)
 
 > **Paper**: *SieveVL-0.8B: Sub-Billion Dual-Granularity Multimodal Evidence Fusion, Zero-Threshold Calibration, and Cross-Stage Weight Merging for Retrieval-Augmented Generation* (*Information Fusion*, 2026)  
 > **Authors**: Haoyue Peng\*, Fanliang Hu\*, Yuan Liu, Wenli Cai (\*Equal contribution; Corresponding author: `wenli.cai@cqu.edu.cn`, School of Medicine, Chongqing University)
-
----
 
 ## Architecture Summary
 
@@ -128,9 +151,9 @@ Complete **separated-weight** release of our single unified **SieveVL-0.8B** che
 - **Format**: Untouched `base/` (`Qwen/Qwen3.5-0.8B`) + single unified `final.safetensors` (`432` trained tensors: `378` FP32 LoRA/head tensors [`11,086,850` params] + `54` BF16 visual tensors [`40,940,032` params]; **`864,072,770` active scorer parameters**)
 - **Cross-Stage WiSE-FT Recipe**: `0.50 Syn3.1k + 0.30 PureQA + 0.20 Frozen-ViT` (`432` aligned tensors, `48` pretrained ViT tensors preserved for `Frozen-ViT`, exact `float64` interpolation preserving native tensor dtypes)
 - **Locked `final.safetensors` SHA-256**: `162e84757c4163ecbac92198c002216e5d232445b1effdaa7f2e206f906a0813`
-- **Local Conversion to Standalone Merged Package**:
+- **Local Export of Merged Weights**:
   ```bash
-  python -m sievevl.merge_to_full --output-dir ./exported_sievevl_merged
+  uv run --no-project --python 3.12 --with-requirements requirements.txt python -m sievevl.merge_to_full --output-dir ../SieveVL-0.8B-local-merged
   ```
 
 ---
@@ -147,28 +170,6 @@ All results below are achieved by the **exact same single `SieveVL-0.8B` checkpo
 | **MRAG-Bench** (Table 5) | ICLR 2025 ($N=1,353$, official `score.py` on submitted system choices) | **65.48% G@1**, **94.44% G@3**, **0.7983 MRR**, **0.7455 AUROC** (`0.7878` threshold-grouped AP); Filter $\tau=0$: **57.13%** (Gold-756 `63.10%`, NoGold-597 `49.58%`) | **−48.3%** visual tokens (`350.1` vs. `676.7`, `1.05` imgs/Q) |
 | **FUNSD Zero-Shot EN** (Table 6A) | ICDAR 2019 full pages ($N=84$ Qs, 42 pages; `eval/manifests/funsd_42pages_84q.jsonl`) | **95.24% Band@1**, **0.6336 citF1**; Self-Verifying Cascade: **0.8775 ANLS**, **59.52% EM**, **0.00% abstention** (+0.99 pp vs. Full Page `0.8676`) | **−88.0%** visual tokens (`90.2` vs. `748.4`) |
 | **XFUND-zh Held-Out** (Table 6B) | 47 unseen pages ($N=94$ Qs) | **98.94% Exact (93/94)**, **0.9973 citF1**, **100.0% Seen (39/39)**, **98.18% Unseen (54/55, 0.9939 mean per-question F1)**, **0.9645 ANLS / 95.74% EM** | **−45.8%** visual tokens (`86.0` vs. `158.7`) |
-
----
-
-## Quickstart
-
-```bash
-pip install -r requirements.txt
-```
-
-```python
-from PIL import Image
-from sievevl import load, score_pages, score_candidate, score_image_pair, score_region
-
-# Auto-detects merged or separated package layout
-model, processor = load(device="cuda")
-
-pages = [Image.open(f"page{i}.jpg").convert("RGB") for i in range(4)]
-logits = score_pages(model, processor, "What is the invoice total?", pages, max_side=1536)
-print("Ranked pages:", sorted(range(len(logits)), key=lambda i: (-logits[i], i)))
-```
-
-See [USAGE.md](USAGE.md) for full CLI examples across all 4 modalities (`page`, `image`, `pair`, `region`) and one-command scripts under `eval/` reproducing Tables 3–6.
 
 ---
 
