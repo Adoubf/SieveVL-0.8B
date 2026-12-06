@@ -1,23 +1,23 @@
 # SieveVL-0.8B
 
-[English](README.en.md)
+[简体中文](README.zh-CN.md)
 
-SieveVL-0.8B 是基于 Qwen3.5-0.8B 的多模态证据打分模型，适用于多页文档筛选、图像重排序、查询与候选图像校验，以及页内区域定位。一次前向推理可输出候选项支持度和区域定位分数，供多模态检索增强生成（RAG）的下游阅读器使用。
+SieveVL-0.8B is a multimodal evidence scorer built on Qwen3.5-0.8B. It supports multi-page document routing, image reranking, query–candidate image verification, and within-page region grounding. A single forward pass produces support and region scores for downstream readers in multimodal retrieval-augmented generation (RAG).
 
-## 下载与选型
+## Downloads
 
-两种权重布局来自同一个训练检查点。下载任意一种即可运行打分模型。[GitHub Release v1.0](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0)
+Both weight layouts come from the same trained checkpoint. Choose either package to run the scorer. [GitHub Release v1.0](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0)
 
-| 版本 | 适用场景 | 下载 | 使用指南 |
+| Package | When to use it | Download | Guide |
 | --- | --- | --- | --- |
-| 融合权重（Merged） | 直接部署。LoRA 已合入 BF16 主干，推理无需 PEFT。 | [下载 ZIP](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SieveVL-0.8B-merged.zip) | [融合版 README](SieveVL-0.8B-merged/README.md) |
-| 分离权重（Separated） | 检查原始 LoRA、视觉层和评分头权重，或在本地导出融合权重。 | [下载 ZIP](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SieveVL-0.8B-separated.zip) | [分离版 README](SieveVL-0.8B-separated/README.md) |
+| Merged weights | Deploy directly with LoRA folded into the BF16 backbone. Inference runs without PEFT. | [Download ZIP](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SieveVL-0.8B-merged.zip) | [Merged README](SieveVL-0.8B-merged/README.md) |
+| Separated weights | Inspect the original LoRA, visual-layer, and scoring-head weights, or export merged weights locally. | [Download ZIP](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SieveVL-0.8B-separated.zip) | [Separated README](SieveVL-0.8B-separated/README.md) |
 
-以融合版为例，在 Windows PowerShell 用 `Get-FileHash -Algorithm SHA256 .\SieveVL-0.8B-merged.zip`，在 Linux 用 `sha256sum SieveVL-0.8B-merged.zip` 计算下载文件的哈希，再与清单中对应的一行比较。解压后进入同名目录，按使用指南运行。[下载 SHA256SUMS.txt](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SHA256SUMS.txt)
+For the merged package, run `Get-FileHash -Algorithm SHA256 .\SieveVL-0.8B-merged.zip` in Windows PowerShell or `sha256sum SieveVL-0.8B-merged.zip` on Linux, then compare the result with the corresponding line in the checksum list. Extract the ZIP, open the resulting folder, and follow its guide. [Download SHA256SUMS.txt](https://github.com/Adoubf/SieveVL-0.8B/releases/download/v1.0/SHA256SUMS.txt)
 
-## 论文与许可
+## Paper and license
 
-Haoyue Peng、Yuan Liu、Fanliang Hu、Lei Huang、Wenli Cai，*SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation*，arXiv 预印本（2026）。 [arXiv:2611.40413](https://arxiv.org/abs/2611.40413)
+Haoyue Peng, Yuan Liu, Fanliang Hu, Lei Huang, and Wenli Cai. *SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation*. arXiv preprint (2026). [arXiv:2611.40413](https://arxiv.org/abs/2611.40413)
 
 ```bibtex
 @article{peng2026sievevl,
@@ -28,4 +28,4 @@ Haoyue Peng、Yuan Liu、Fanliang Hu、Lei Huang、Wenli Cai，*SieveVL: A Sub-B
 }
 ```
 
-项目采用 Apache-2.0 许可证，下载包附带 Qwen 基础模型的许可证。[许可证文本](SieveVL-0.8B-merged/LICENSE-Qwen)
+The project is licensed under Apache-2.0. Each package includes the license for the Qwen base model. [License text](SieveVL-0.8B-merged/LICENSE-Qwen)
