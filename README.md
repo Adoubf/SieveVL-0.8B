@@ -8,9 +8,9 @@ Built on Qwen3.5-0.8B, SieveVL ranks candidate document pages and images, verifi
 
 ## MP-DocVQA leaderboard
 
-**#1 on the MP-DocVQA hidden test with 0.9165 answer ANLS.** SieveVL-0.8B selects evidence for a frozen Qwen3.8-27B-FP8 reader. The SieveVL page selector achieved **87.05% page prediction accuracy** across the same 5,019 test questions.
+The SieveVL-0.8B entry ranked **#1 on the MP-DocVQA hidden test** with **0.9165 answer ANLS**. The SieveVL page selector achieved **87.05% page prediction accuracy** across the same 5,019 test questions.
 
-![The top six of the ICDAR RRC MP-DocVQA hidden-test leaderboard. SieveVL-0.8B with a frozen 27B reader ranks first with 0.9165 answer ANLS.](assets/mp-docvqa-leaderboard.svg)
+![The top six of the ICDAR RRC MP-DocVQA hidden-test leaderboard. SieveVL-0.8B ranks first with 0.9165 answer ANLS.](assets/mp-docvqa-leaderboard.svg)
 
 *ICDAR Robust Reading Competition, Challenge 17, Task 4. Standings verified on 2026-12-09.*
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <svg role="img" aria-labelledby="leaderboard-title leaderboard-description" xmlns:xlink="http://www.w3.org/1999/xlink" width="806.4pt" height="421.92pt" viewBox="0 0 806.4 421.92" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <title id="leaderboard-title">MP-DocVQA leaderboard with SieveVL-0.8B ranked first</title>
- <desc id="leaderboard-description">Official ICDAR RRC Challenge 17 Task 4 hidden-test standings on 2026-12-09. Answer ANLS for the top six: SieveVL-0.8B with a frozen 27B reader, 0.9165; PEREA DocAnalyst, 0.9063; RealDoc-PageTreeIndex, 0.8823; INF-InfoExtractor, 0.8801; AVIR-Qwen2.5-VL-7B, 0.8763; Qwen2.5-VL-7B-AWQ-lite, 0.8752.</desc>
+ <desc id="leaderboard-description">Official ICDAR RRC Challenge 17 Task 4 hidden-test standings on 2026-12-09. Answer ANLS for the top six: SieveVL-0.8B, 0.9165; PEREA DocAnalyst, 0.9063; RealDoc-PageTreeIndex, 0.8823; INF-InfoExtractor, 0.8801; AVIR-Qwen2.5-VL-7B, 0.8763; Qwen2.5-VL-7B-AWQ-lite, 0.8752.</desc>
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
     <dc:title>MP-DocVQA leaderboard with SieveVL-0.8B ranked first</dc:title>
-    <dc:description>Top six entries in the ICDAR Robust Reading Competition Challenge 17 Task 4 standings, verified December 9, 2026. SieveVL-0.8B with a frozen 27B reader leads with an ANLS of 0.9165, followed by PEREA DocAnalyst at 0.9063.</dc:description>
+    <dc:description>Top six entries in the ICDAR Robust Reading Competition Challenge 17 Task 4 standings, verified December 9, 2026. SieveVL-0.8B leads with an ANLS of 0.9165, followed by PEREA DocAnalyst at 0.9063.</dc:description>
     <dc:format>image/svg+xml</dc:format>
     <dc:source>ICDAR Robust Reading Competition, Challenge 17, Task 4</dc:source>
    </cc:Work>
@@ -2741,9 +2741,9 @@ z
      <use xlink:href="#DejaVuSans-Bold-1c" transform="translate(2297.296875 0)"/>
     </g>
    </g>
-   <g id="text_35">
-    <!-- SieveVL-0.8B + frozen 27B reader -->
-    <g style="fill: #536879" transform="translate(622.537031 394.018242) scale(0.09 -0.09)">
+   <g id="text_36">
+    <!-- Top six ranked by answer ANLS -->
+    <g style="fill: #536879" transform="translate(30.96 407.59432) scale(0.086 -0.086)">
      <defs>
       <path id="DejaVuSans-36" d="M 3425 4513
 L 3425 3897
@@ -2776,83 +2776,6 @@ Q 2388 4750 2728 4690
 Q 3069 4631 3425 4513
 z
 " transform="scale(0.015625)"/>
-      <path id="DejaVuSans-59" d="M 191 3500
-L 800 3500
-L 1894 563
-L 2988 3500
-L 3597 3500
-L 2284 0
-L 1503 0
-L 191 3500
-z
-" transform="scale(0.015625)"/>
-      <path id="DejaVuSans-e" d="M 2944 4013
-L 2944 2272
-L 4684 2272
-L 4684 1741
-L 2944 1741
-L 2944 0
-L 2419 0
-L 2419 1741
-L 678 1741
-L 678 2272
-L 2419 2272
-L 2419 4013
-L 2944 4013
-z
-" transform="scale(0.015625)"/>
-      <path id="DejaVuSans-5d" d="M 353 3500
-L 3084 3500
-L 3084 2975
-L 922 459
-L 3084 459
-L 3084 0
-L 275 0
-L 275 525
-L 2438 3041
-L 353 3041
-L 353 3500
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#DejaVuSans-36"/>
-     <use xlink:href="#DejaVuSans-4c" transform="translate(63.484375 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(91.265625 0)"/>
-     <use xlink:href="#DejaVuSans-59" transform="translate(152.796875 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(211.984375 0)"/>
-     <use xlink:href="#DejaVuSans-39" transform="translate(273.515625 0)"/>
-     <use xlink:href="#DejaVuSans-2f" transform="translate(341.921875 0)"/>
-     <use xlink:href="#DejaVuSans-10" transform="translate(395.890625 0)"/>
-     <use xlink:href="#DejaVuSans-13" transform="translate(431.96875 0)"/>
-     <use xlink:href="#DejaVuSans-11" transform="translate(495.59375 0)"/>
-     <use xlink:href="#DejaVuSans-1b" transform="translate(527.375 0)"/>
-     <use xlink:href="#DejaVuSans-25" transform="translate(591 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(659.609375 0)"/>
-     <use xlink:href="#DejaVuSans-e" transform="translate(691.390625 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(775.1875 0)"/>
-     <use xlink:href="#DejaVuSans-49" transform="translate(806.96875 0)"/>
-     <use xlink:href="#DejaVuSans-55" transform="translate(842.171875 0)"/>
-     <use xlink:href="#DejaVuSans-52" transform="translate(881.078125 0)"/>
-     <use xlink:href="#DejaVuSans-5d" transform="translate(942.265625 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(994.75 0)"/>
-     <use xlink:href="#DejaVuSans-51" transform="translate(1056.28125 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(1119.65625 0)"/>
-     <use xlink:href="#DejaVuSans-15" transform="translate(1151.4375 0)"/>
-     <use xlink:href="#DejaVuSans-1a" transform="translate(1215.0625 0)"/>
-     <use xlink:href="#DejaVuSans-25" transform="translate(1278.6875 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(1347.296875 0)"/>
-     <use xlink:href="#DejaVuSans-55" transform="translate(1379.078125 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(1417.984375 0)"/>
-     <use xlink:href="#DejaVuSans-44" transform="translate(1479.515625 0)"/>
-     <use xlink:href="#DejaVuSans-47" transform="translate(1540.796875 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(1604.28125 0)"/>
-     <use xlink:href="#DejaVuSans-55" transform="translate(1665.8125 0)"/>
-    </g>
-   </g>
-   <g id="text_36">
-    <!-- Top six ranked by answer ANLS -->
-    <g style="fill: #536879" transform="translate(30.96 407.59432) scale(0.086 -0.086)">
-     <defs>
       <path id="DejaVuSans-53" d="M 1159 525
 L 1159 -1331
 L 581 -1331

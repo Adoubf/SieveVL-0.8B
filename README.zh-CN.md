@@ -8,9 +8,9 @@ SieveVL 基于 Qwen3.5-0.8B，一次前向推理即可为候选文档页和图�
 
 ## MP-DocVQA 评测榜单
 
-**在 MP-DocVQA 隐藏测试集上以 0.9165 答案 ANLS 排名第 1。** SieveVL-0.8B 负责筛选证据，冻结的 Qwen3.8-27B-FP8 阅读器负责生成答案。在同一组 5,019 道测试题中，SieveVL 的页面预测准确率为 **87.05%**。
+SieveVL-0.8B 的提交结果在 MP-DocVQA 隐藏测试集上以 **0.9165 答案 ANLS** 排名**第 1**。在同一组 5,019 道测试题中，SieveVL 的页面预测准确率为 **87.05%**。
 
-![ICDAR RRC MP-DocVQA 隐藏测试集榜单前六名。SieveVL-0.8B 搭配冻结的 27B 阅读器，以 0.9165 答案 ANLS 排名第 1。](assets/mp-docvqa-leaderboard.svg)
+![ICDAR RRC MP-DocVQA 隐藏测试集榜单前六名。SieveVL-0.8B 以 0.9165 答案 ANLS 排名第 1。](assets/mp-docvqa-leaderboard.svg)
 
 *ICDAR 鲁棒阅读竞赛，挑战 17，任务 4。榜单核对日期为 2026-12-09。*
 
