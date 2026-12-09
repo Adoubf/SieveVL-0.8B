@@ -1,22 +1,37 @@
 # SieveVL-0.8B
 
-[English](README.md)
+**面向检索增强生成的多模态证据重排序与定位模型**
 
-SieveVL-0.8B 是基于 Qwen3.5-0.8B 的多模态证据打分模型，适用于多页文档筛选、图像重排序、查询与候选图像校验，以及页内区域定位。一次前向推理可输出候选项支持度和区域定位分数，供多模态检索增强生成（RAG）的下游阅读器使用。
+[评测榜单](#mp-docvqa-评测榜单) · [权重下载](#权重下载) · [实验复现](#实验复现) · [English](README.md)
 
-## 下载与选型
+SieveVL 基于 Qwen3.5-0.8B，一次前向推理即可为候选文档页和图像排序、验证查询与图像的相关性，并定位页内证据区域，供下游阅读器生成答案。
 
-两种权重布局来自同一个训练检查点。从仓库的 Releases 页面选择 `v1.0` 中的任一 ZIP。审稿包解压后可直接打开对应目录中的指南。
+## MP-DocVQA 评测榜单
 
-| 版本 | 适用场景 | 下载 | 使用指南 |
-| --- | --- | --- | --- |
-| 融合权重（Merged） | 直接部署。LoRA 已合入 BF16 主干，推理无需 PEFT。 | `SieveVL-0.8B-merged.zip` | [融合版 README](SieveVL-0.8B-merged/README.md) |
-| 分离权重（Separated） | 检查原始 LoRA、视觉层和评分头权重，或在本地导出融合权重。 | `SieveVL-0.8B-separated.zip` | [分离版 README](SieveVL-0.8B-separated/README.md) |
+**在 MP-DocVQA 隐藏测试集上以 0.9165 答案 ANLS 排名第 1。** SieveVL-0.8B 负责筛选证据，冻结的 Qwen3.8-27B-FP8 阅读器负责生成答案。在同一组 5,019 道测试题中，SieveVL 的页面预测准确率为 **87.05%**。
 
-以融合版为例，在 Windows PowerShell 用 `Get-FileHash -Algorithm SHA256 .\SieveVL-0.8B-merged.zip`，在 Linux 用 `sha256sum SieveVL-0.8B-merged.zip` 计算下载文件的哈希，再与清单中对应的一行比较。解压后进入同名目录，按使用指南运行。[ZIP 校验清单](SHA256SUMS.txt)
+![ICDAR RRC MP-DocVQA 隐藏测试集榜单前六名。SieveVL-0.8B 搭配冻结的 27B 阅读器，以 0.9165 答案 ANLS 排名第 1。](assets/mp-docvqa-leaderboard.svg)
+
+*ICDAR 鲁棒阅读竞赛，挑战 17，任务 4。榜单核对日期为 2026-12-09。*
+
+## 权重下载
+
+两种格式使用同一个训练检查点。可以按下表选择，也可以浏览 [v1.0 发布页](../../releases/tag/v1.0)。
+
+| 下载 | 适用场景 | 使用指南 |
+| --- | --- | --- |
+| [融合版 ZIP](../../releases/download/v1.0/SieveVL-0.8B-merged.zip) | 直接运行推理，LoRA 已合入 BF16 主干。 | [融合版指南](SieveVL-0.8B-merged/README.md) |
+| [分离版 ZIP](../../releases/download/v1.0/SieveVL-0.8B-separated.zip) | 检查基座与训练权重，或在本地复现融合步骤。 | [分离版指南](SieveVL-0.8B-separated/README.md) |
+
+解压前请将 ZIP 的 SHA-256 与清单中的对应条目核对。以融合版为例，Windows PowerShell 使用 `Get-FileHash -Algorithm SHA256 .\SieveVL-0.8B-merged.zip`，Linux 使用 `sha256sum SieveVL-0.8B-merged.zip`。[ZIP 校验清单](SHA256SUMS.txt)
+
+## 实验复现
+
+- **推理与基准评测** — 使用包内示例和评测清单运行页面筛选、图像重排序与区域定位。[使用指南](SieveVL-0.8B-merged/USAGE.md)
+- **权重融合与统计检验** — 复现跨阶段 WiSE-FT 融合，用随附的逐样本预测重新运行全部 21 项配对显著性检验。[复现附录](addon/README.md)
 
 ## 许可
 
-SieveVL 的原创推理代码和评测代码采用 MIT 许可证。[MIT 许可证](LICENSE)
+SieveVL 的原创推理代码与评测代码采用 MIT 许可证。[MIT 许可证](LICENSE)
 
 随包分发的 Qwen3.5-0.8B 组件及基于 Qwen 的模型权重采用 Apache-2.0。[Apache-2.0 许可证](SieveVL-0.8B-merged/LICENSE-Qwen)
