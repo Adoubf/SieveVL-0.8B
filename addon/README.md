@@ -17,5 +17,5 @@ python -m sievevl.build_wiseft_soup \
 Run this CPU-only command from `addon/` in a Python environment with `numpy`. It reads the bundled per-item prediction logs under `stats/per_item/`.
 
 ```bash
-python stats/run_paired_stats.py --verify stats/inffus_significance_report.json
+python stats/run_paired_stats.py --verify stats/paired_significance_report.json
 ```

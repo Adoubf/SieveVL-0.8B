@@ -1,4 +1,4 @@
-"""Standalone paired statistical significance suite for SieveVL-0.8B (Information Fusion).
+"""Standalone paired statistical significance suite for SieveVL-0.8B.
 
 Reproduces all 21 primary paired significance comparisons reported in Supplementary Table S6
 directly from the bundled per-item prediction logs in stats/per_item/*.jsonl using only
@@ -11,7 +11,7 @@ NumPy and the Python standard library (B=10,000 resamples, seed=20261204):
 
 Usage:
     python stats/run_paired_stats.py
-    python stats/run_paired_stats.py --verify stats/inffus_significance_report.json
+    python stats/run_paired_stats.py --verify stats/paired_significance_report.json
 """
 
 from __future__ import annotations

@@ -9,6 +9,8 @@ base_model:
 
 # Qwen3.5-0.8B
 
+> This copy of the upstream model card was adapted for review.
+
 <img width="400px" src="https://qianwen-res.oss-accelerate.aliyuncs.com/logo_qwen3.5.png">
 
 [![Qwen Chat](https://img.shields.io/badge/%F0%9F%92%9C%EF%B8%8F%20Qwen%20Chat%20-536af5)](https://chat.qwen.ai)
@@ -35,8 +37,6 @@ Qwen3.5 features the following enhancement:
 - **Global Linguistic Coverage**: Expanded support to 201 languages and dialects, enabling inclusive, worldwide deployment with nuanced cultural and regional understanding.
 
 - **Next-Generation Training Infrastructure**: Near-100% multimodal training efficiency compared to text-only training and asynchronous RL frameworks supporting massive-scale agent scaffolds and environment orchestration.
-
-For more details, please refer to our blog post [Qwen3.5](https://qwen.ai/blog?id=qwen3.5).
 
 
 ## Model Overview
@@ -953,18 +953,3 @@ To achieve optimal performance, we recommend the following settings:
     ```
 
     Alternatively, override the default values via engine startup parameters. For implementation details, refer to: [vLLM](https://github.com/vllm-project/vllm/pull/34330) / [SGLang](https://github.com/sgl-project/sglang/pull/18467).
-
-
-### Citation
-
-If you find our work helpful, feel free to give us a cite.
-
-```bibtex
-@misc{qwen3.5,
-    title  = {{Qwen3.5}: Towards Native Multimodal Agents},
-    author = {{Qwen Team}},
-    month  = {February},
-    year   = {2026},
-    url    = {https://qwen.ai/blog?id=qwen3.5}
-}
-```

@@ -1,6 +1,6 @@
-# SieveVL-0.8B — Usage & Paper Reproduction Guide / 使用与论文复现指南
+# SieveVL-0.8B — Usage & Benchmark Reproduction Guide / 使用与基准复现指南
 
-This guide explains how to install dependencies, run single-pass inference across all four evidence modalities, fold the separated weights into a standalone merged checkpoint, and reproduce all five public benchmarks reported in the SieveVL preprint using our **single unified SieveVL-0.8B checkpoint**. [arXiv:2611.40413](https://arxiv.org/abs/2611.40413)
+This guide explains how to install dependencies, run single-pass inference across all four evidence modalities, fold the separated weights into a standalone merged checkpoint, and reproduce all five public benchmarks using the **single unified SieveVL-0.8B checkpoint**.
 
 本指南提供 **SieveVL-0.8B** 单一统一最终权重的环境配置、四类多模态推理接口、分开权重转融合权重以及全部五个公开基准测试复现的完整操作步骤。
 

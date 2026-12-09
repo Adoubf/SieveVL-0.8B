@@ -1,7 +1,7 @@
 {
   "model": "SieveVL-0.8B",
   "source_checkpoint": {
-    "path": "/data/projects/peng_haoyue/myproject/work/thesis/ai-domain/JEVtariner/runs/track2-soup-20261204/soups/soup_d_v1_05_2c75_03_r2nokd_02.safetensors",
+    "path": "SieveVL-0.8B-separated/final.safetensors",
     "sha256": "162e84757c4163ecbac92198c002216e5d232445b1effdaa7f2e206f906a0813",
     "tensors": 432,
     "trainable_parameters": 52026882,
@@ -285,7 +285,7 @@
   },
   "zip_archives": {
     "SieveVL-0.8B-merged.zip": {
-      "path": "/data/projects/peng_haoyue/myproject/work/thesis/ai-domain/JEVtariner/submission_packages/SieveVL-0.8B-merged.zip",
+      "path": "SieveVL-0.8B-merged.zip",
       "size_bytes": 1712584660,
       "size_mb": 1633.25,
       "entries": 32,
@@ -294,7 +294,7 @@
       "sha256": "53feae9bb11476e4317d5d961e184d340260bb4dacc269e8468aef4a6dc8f745"
     },
     "SieveVL-0.8B-separated.zip": {
-      "path": "/data/projects/peng_haoyue/myproject/work/thesis/ai-domain/JEVtariner/submission_packages/SieveVL-0.8B-separated.zip",
+      "path": "SieveVL-0.8B-separated.zip",
       "size_bytes": 1881874448,
       "size_mb": 1794.7,
       "entries": 41,
@@ -1057,7 +1057,7 @@
     ],
     "identical_data_loader_image_decoder_and_ranking_calculation": true,
     "reference_mig_2g_20gb": {
-      "device": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB MIG 2g.20gb', major=8, minor=0, total_memory=19968MB, multi_processor_count=28, uuid=fafd00d8-2469-d872-0e14-97e7a650e5c1, pci_bus_id=152, pci_device_id=0, pci_domain_id=0, L2_cache_size=10MB)",
+      "device": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB MIG 2g.20gb', major=8, minor=0, total_memory=19968MB, multi_processor_count=28, pci_domain_id=0, L2_cache_size=10MB)",
       "torch": "2.10.0+cu128",
       "named_parameter_hashes": [
         "fb1cf8757039ace6f3b6736d5b9c8c3222c314725ce820476ca06cc66c6fbda0",
@@ -1177,7 +1177,7 @@
       "identical_top1": 374
     },
     "full_a100_paired_240": {
-      "device": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, uuid=8af50914-0f0c-0d60-4968-d775bfc6698c, pci_bus_id=49, pci_device_id=0, pci_domain_id=0, L2_cache_size=40MB)",
+      "device": "_CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, pci_domain_id=0, L2_cache_size=40MB)",
       "torch": "2.10.0+cu128",
       "named_parameter_hashes": [
         "fb1cf8757039ace6f3b6736d5b9c8c3222c314725ce820476ca06cc66c6fbda0",
@@ -1200,6 +1200,18 @@
       "gpu": "NVIDIA A100-SXM4-80GB MIG 2g.20gb",
       "batch_size": 24,
       "complete_orders_matching_paper": 12
+    }
+  },
+  "review_archives": {
+    "SieveVL-0.8B-merged.zip": {
+      "size_bytes": 1712585379,
+      "sha256": "cb8dc70468ef549420899cdd32c39ab4bfc4c8eb17f94da2d6c1f9674468ddf4",
+      "internal_sha256sums_verified": true
+    },
+    "SieveVL-0.8B-separated.zip": {
+      "size_bytes": 1881875135,
+      "sha256": "49b907a1b0d62da7f786c3f596b9edca4881c8bbf9475060b0eda28b7f870b67",
+      "internal_sha256sums_verified": true
     }
   }
 }

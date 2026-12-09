@@ -1,6 +1,6 @@
 """Cross-stage float64 WiSE-FT tensor alignment and linear weight merging for SieveVL-0.8B.
 
-Implements Algorithm 2 from the Information Fusion paper:
+Implements cross-stage weight merging (Algorithm 2).
   - Aligns Stage-1 frozen-ViT checkpoints (384 tensors: visual.merger, LM LoRA r=16, dual heads)
     with Stage-2 unfrozen top-4 ViT checkpoints (432 tensors) by populating the 48 missing
     top-4 ViT tensors (visual.blocks.8..11) verbatim from pretrained Qwen3.5-0.8B.

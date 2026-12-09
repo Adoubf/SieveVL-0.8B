@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end reproduction script for all five public benchmarks using our single
-# unified SieveVL-0.8B checkpoint (arXiv:2611.40413).
+# unified SieveVL-0.8B checkpoint.
 #
 # Works identically out of the box on BOTH SieveVL-0.8B-merged and
 # SieveVL-0.8B-separated packages (sievevl.loader auto-detects the format).

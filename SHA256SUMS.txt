@@ -1,2 +1,2 @@
-67cb4da5cf8561dde7bd6b7e077212a7c696df771bbcfa59f5983a07ec660a9d  SieveVL-0.8B-merged.zip
-836b4375a222dc79c3542e931cd58cde02336455de79b1c7f6c096074a19711e  SieveVL-0.8B-separated.zip
+cb8dc70468ef549420899cdd32c39ab4bfc4c8eb17f94da2d6c1f9674468ddf4  SieveVL-0.8B-merged.zip
+49b907a1b0d62da7f786c3f596b9edca4881c8bbf9475060b0eda28b7f870b67  SieveVL-0.8B-separated.zip

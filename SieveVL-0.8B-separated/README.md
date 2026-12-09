@@ -113,8 +113,6 @@ Use this package to inspect the original trained tensors or export a merged back
 
 **中文说明**　分离版包含 Qwen 基础模型和原始训练权重。解压后即可按下方示例推理，也可以在本地导出融合权重。更多操作见双语指南。[使用指南](USAGE.md)
 
-[Release downloads](https://github.com/Adoubf/SieveVL-0.8B/releases/tag/v1.0)
-
 ## Quick start
 
 Copy two document page images named `page0.jpg` and `page1.jpg` into the extracted `SieveVL-0.8B-separated` folder, or use your own image paths. Run the command from that folder with a CUDA-enabled PyTorch build. The dependencies include PEFT.
@@ -135,10 +133,6 @@ The JSON output includes each page's `logits`, the zero-based `ranked_pages`, an
 | `eval/` | Benchmark scripts and evaluation manifests. |
 
 Run `sha256sum -c SHA256SUMS.txt` from this folder to verify the extracted files. [File checksums](SHA256SUMS.txt)
-
-> **Paper** — *SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation* (2026). [arXiv:2611.40413](https://arxiv.org/abs/2611.40413)
->
-> **Authors** — Haoyue Peng, Yuan Liu, Fanliang Hu, Lei Huang, and Wenli Cai.
 
 ## Architecture Summary
 
@@ -174,19 +168,8 @@ All results below are achieved by the **exact same single `SieveVL-0.8B` checkpo
 
 ---
 
-## Citation
-
-```bibtex
-@article{peng2026sievevl,
-  title={SieveVL: A Sub-Billion Dual-Granularity Evidence Reranker and Localizer for Multimodal Retrieval-Augmented Generation},
-  author={Peng, Haoyue and Liu, Yuan and Hu, Fanliang and Huang, Lei and Cai, Wenli},
-  journal={arXiv preprint arXiv:2611.40413},
-  year={2026}
-}
-```
-
 ## License
 
-SieveVL's original inference and evaluation code in this repository is licensed under MIT. [MIT License](../LICENSE)
+SieveVL's original inference and evaluation code in this repository is licensed under MIT. [MIT License](LICENSE-MIT)
 
 The model weights are based on Qwen3.5-0.8B and are distributed under Apache-2.0. [Apache-2.0 License](LICENSE-Qwen)
